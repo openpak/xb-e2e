@@ -173,7 +173,8 @@ type console struct {
 }
 
 func consoleKey() xbcrypto.Key {
-	return xbcrypto.MachineKey(xbcrypto.Key{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, xbcrypto.Key{0xa0, 0xa1, 0xa2, 0xa3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15})
+	morph := xbcrypto.Key{0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff}
+	return xbcrypto.MachineKey(xbcrypto.Key{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, xbcrypto.Key{0xa0, 0xa1, 0xa2, 0xa3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, morph)
 }
 
 func (w *world) post(c *http.Client, path string, body any) (int, []byte) {
